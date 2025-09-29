@@ -1,0 +1,7 @@
+NOTES:
+1. Any graph which contains odd no of edges in a cycle is not bipartite and vice versa.
+
+2. We require priority queue only when distance is also given but
+	if the distance is not given or we assume it to be 1 
+	or a fixed value then queue can be used too. 
+

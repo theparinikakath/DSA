@@ -1,0 +1,78 @@
+The way you create an **adjacency list** depends on:
+
+1. **Type of input** – edge list, adjacency matrix, etc.
+2. **Nature of nodes** – 0-based or 1-based indices, or even strings/chars.
+3. **Directionality** – directed vs undirected graph.
+4. **Constraints** – large/sparse graph, or need for constant-time access.
+
+---
+
+### ✅ Standard Ways to Create Adjacency Lists:
+
+---
+
+### 🟦 1. **When nodes are integers (0 to n−1):**
+
+#### 🔸 Use a `vector<vector<int>> adj(n);`
+
+**Input**: `vector<vector<int>> edges = {{0,1}, {1,2}};`
+
+```cpp
+int n = ...; // number of nodes
+vector<vector<int>> adj(n);
+for (auto& edge : edges) {
+    int u = edge[0], v = edge[1];
+    adj[u].push_back(v);
+    adj[v].push_back(u); // if undirected
+}
+```
+
+---
+
+### 🟦 2. **When node values are not 0-based or are unknown ahead of time (like strings, chars, or big integers):**
+
+#### 🔸 Use `unordered_map<int, vector<int>>` or `unordered_map<string, vector<string>>`
+
+**Input**: `vector<pair<string, string>> edges = {{"a","b"}, {"b","c"}};`
+
+```cpp
+unordered_map<string, vector<string>> adj;
+for (auto& edge : edges) {
+    string u = edge.first, v = edge.second;
+    adj[u].push_back(v);
+    adj[v].push_back(u); // if undirected
+}
+```
+
+---
+
+### 🟦 3. **When graph is given as an adjacency matrix:**
+
+#### 🔸 Use `vector<vector<int>> adj(n);`
+
+**Input**: `vector<vector<int>> matrix(n, vector<int>(n));`
+
+```cpp
+for (int i = 0; i < n; i++) {
+    for (int j = 0; j < n; j++) {
+        if (matrix[i][j] == 1 && i != j) {
+            adj[i].push_back(j);
+            // skip adj[j].push_back(i) if directed
+        }
+    }
+}
+```
+
+
+### 🧠 TL;DR:
+
+| Input Type             | Use this adj list structure        |
+| ---------------------- | ---------------------------------- |
+| Integer nodes (0 to n) | `vector<vector<int>> adj(n);`      |
+| Unknown node labels    | `unordered_map<T, vector<T>> adj;  |
+| Adjacency matrix       | `vector<vector<int>> adj(n);`      |
+
+---
+
+
+IMP NOTE: Any graph which contains odd no of edges in a cycle is not bipartite and vice versa.

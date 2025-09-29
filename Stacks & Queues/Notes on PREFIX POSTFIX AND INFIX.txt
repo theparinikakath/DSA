@@ -1,0 +1,29 @@
+PREFIX POSTFIX AND INFIX REMEMBERING TRICK:
+
+💡 THE TRICK TO REMEMBER:
+1. Prefix (Polish):
+📦 Operator comes first, before operands.
+🧠 Think: "Pre" means before — operator precedes.
+
+👉 Structure: + A B means A + B
+👉 Tree: operator at the top, operands below
+
+2. Postfix (Reverse Polish):
+📦 Operator comes after its operands.
+🧠 Think: "Post" means after — operator succeeds.
+
+👉 Structure: A B + means A + B
+👉 Evaluate left to right, apply operator after 2 operands
+
+3. Infix (Normal Human Way):
+📦 Operator is in between operands.
+👉 A + B
+🧠 You already know this.
+
+🔄 CONVERSION TRICKS (NOT THE CODE — JUST PATTERNS):
+From → To	Trick
+Prefix → Postfix	Process right to left. If operand → push. If operator → pop two, join: op1 + op2 + operator
+Prefix → Infix	Same logic, but join as: (op1 operator op2)
+Postfix → Prefix	Process left to right. If operand → push. If operator → pop two, join: operator + op1 + op2
+Postfix → Infix	Same logic, but join as: (op1 operator op2)
+Infix → Prefix/Postfix	Use stack precedence logic (Shunting Yard algorithm). But this is different — structure driven.

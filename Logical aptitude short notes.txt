@@ -1,0 +1,2 @@
+1. HCF of a fraction= HCF of all num/LCM of all deno
+2. 

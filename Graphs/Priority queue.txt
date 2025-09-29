@@ -1,0 +1,31 @@
+PRIORITY QUEUE:
+### 📌 Format to Remember: 
+
+priority_queue< pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>> > pq;
+
+
+### 🔍 Breakdown:
+
+| Part                      | Meaning                                             |
+| ------------------------- | --------------------------------------------------- |
+| `pair<int, int>`          | What you want to store — usually `{distance, node}` |
+| `vector<pair<int, int>>`  | Underlying container                                |
+| `greater<pair<int, int>>` | Makes it a **min-heap** (default is max-heap)       |
+
+---
+
+### 💡 Easy Trick to Remember:
+
+Think of it like this:
+
+> "I want a priority queue of pairs, sorted by the smallest first value (i.e., distance). So I use `greater<pair>`."
+
+If you're using:
+
+```cpp
+pq.push({distance, node});
+```
+
+Then just remember this one-liner and you're good to go.
+
+Let me know if you want a macro or typedef to shorten it!

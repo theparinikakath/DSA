@@ -1,0 +1,45 @@
+✅ WHERE TO APPLY DP?
+for every prob we think recursion can be applied like:
+
+To count total no of ways
+min/max ways or length -- trying all possible ways
+count ways or best way
+
+Also, when there is unlimited items to choose from apply DP like:
+pick an element for target sum and any element can be picked any no of times
+or unbound knapsack
+
+✅ HOW TO APPLY DP?
+1. Try to represent the prob in terms of index
+2. Do all possible operations on that index acc to prob statement
+3. if ques says :
+	◆ count all ways - sum of all operations 
+	◆ mini/max of all operations - find min/max
+
+✅ DECLARE DP VECTOR ARRAY: FOR MEMOIZATION
+vector<vector<int>> dp(rows, vector<int>(cols, initial_value));
+
+✅ RULES FOR 3D DP:
+1. Express everything in terms of i1,j1 and i2,j2
+2. Explore all the paths
+3. Return the maximum sum possible. 
+
+✅ DECLARE 3D DP VECTOR ARRAY: 
+//we require -- int dp[n][m1][m2]
+vector<vector<vector<int>>>dp(n,vector<vector<int>>(m,vector<int>(m,-1)));
+
+✅ COMMON BASE CASE IN COUNT PROBLEMS
+if sum==target return 1
+else	return 0
+
+
+## PARTITION DP:
+1. Start with entire block/array (express the prob in i,j indices)
+2. Try all partitions:
+	run a loop to try all partitions
+3. Return the best possible 2 partitions.
+
+## TO CONVERT PARTITION DP TO TABULATION:
+1. Copy the base case
+2. write down the changing paramters -> i,j (do opposite of recursion for i only)
+3. copy the recurrence

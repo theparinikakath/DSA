@@ -1,0 +1,4 @@
+^ 			- 3 (max)
+* and / 		- 2
++ and - 		- 1
+( and )			- minimum
